@@ -1,89 +1,154 @@
-<!DOCTYPE html><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profit Leak Audit | Abdul Haseeb</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W307HVNKW0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-W307HVNKW0');
+  </script>
+
   <style>
     body {
       margin: 0;
       font-family: "Inter", sans-serif;
-      background-color: #0e0e0e;
+      background-color: #000;
       color: #f4f4f4;
       line-height: 1.6;
+      overflow-x: hidden;
     }
+
     header {
       text-align: center;
-      padding: 80px 20px 20px;
-      background: linear-gradient(135deg, #111, #1c1c1c, #2b2b2b);
+      padding: 100px 20px 60px;
+      background: radial-gradient(circle at top right, #e50914 0%, #0a0a0a 40%, #000 90%);
+      position: relative;
+      animation: fadeIn 1s ease-out;
     }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
     header h1 {
-      font-size: 2.8rem;
+      font-size: 3rem;
       color: #fff;
       margin-bottom: 10px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 25px rgba(229, 9, 20, 0.4);
     }
+
     header p {
-      max-width: 700px;
-      margin: 0 auto 20px;
-      font-size: 1.1rem;
+      max-width: 750px;
+      margin: 0 auto 40px;
+      font-size: 1.15rem;
       color: #ccc;
     }
+
     .cta-button {
       background-color: #e50914;
       color: #fff;
       border: none;
-      padding: 14px 30px;
-      font-size: 1rem;
-      border-radius: 8px;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      border-radius: 10px;
       cursor: pointer;
-      transition: background 0.3s ease;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
     }
+
     .cta-button:hover {
-      background-color: #ff232e;
+      background-color: #ff1a2a;
+      box-shadow: 0 0 30px rgba(229, 9, 20, 0.7);
+      transform: translateY(-3px);
+    }
+
+    section {
+      max-width: 900px;
+      margin: 80px auto;
+      padding: 0 20px;
+      animation: fadeIn 1.3s ease-out;
+    }
+
+    #offer {
+      background: linear-gradient(135deg, rgba(229,9,20,0.15), rgba(255,255,255,0.02));
+      border-radius: 12px;
+      padding: 40px 30px;
+      text-align: center;
+      margin-bottom: 60px;
+      box-shadow: 0 0 20px rgba(229,9,20,0.2);
+    }
+
+    #offer h2 {
+      color: #fff;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    #offer p {
+      color: #bbb;
+      font-size: 1rem;
+      margin: 0 auto;
+      max-width: 700px;
     }
 
     #calendly {
-      max-width: 900px;
-      margin: 50px auto;
       border-radius: 12px;
       overflow: hidden;
     }
 
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      color: #888;
-      font-size: 0.9rem;
-      border-top: 1px solid #2a2a2a;
-    }
-
-    /* Optional dark overlay to help Calendly blend with your brand */
     .calendly-inline-widget iframe {
       filter: invert(1) hue-rotate(180deg) brightness(0.9);
     }
 
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      color: #888;
+      font-size: 0.9rem;
+      border-top: 1px solid #2a2a2a;
+      background: #080808;
+      box-shadow: 0 -5px 15px rgba(229,9,20,0.2);
+    }
+
+    footer span {
+      color: #e50914;
+      font-weight: 600;
+    }
+
   </style>
 </head>
+
 <body>
   <header>
-    <h1>30-Minute Profit Leak Audit</h1>
-    <p>In this 30-minute diagnostic, I’ll personally walk you through where your ad-to-sales system is silently leaking profit — and show you exactly how to plug it.<br>No pitch. Just clarity and action.</p>
-    <button class="cta-button" onclick="document.getElementById('calendly').scrollIntoView({ behavior: 'smooth' });">Claim Your Audit Slot</button>
+    <h1>30 Minute Profit Leak Audit</h1>
+    <p>I’ll personally walk you through where your ad to sales system is silently leaking profit and show you the exact steps to plug it. No pitch. Just clarity, insight and direction.</p>
+    <button class="cta-button" onclick="document.getElementById('offer').scrollIntoView({ behavior: 'smooth' });">Claim Your Audit Slot</button>
   </header>
+
+  <section id="offer">
+    <h2>What Happens During The Audit</h2>
+    <p>In 30 minutes, we’ll pinpoint the hidden gaps in your paid media and sales system, uncover 2 to 3 profit leaks that are silently eating your margins, and outline a clear roadmap to fix them immediately. It’s not a sales call — it’s a clarity session built for founders who want consistent, controllable growth.</p>
+  </section>
 
   <section id="calendly">
     <!-- Calendly inline widget begin -->
-    <div class="calendly-inline-widget" 
+    <div class="calendly-inline-widget"
          data-url="https://calendly.com/abdulhaseebtariq46/30min?hide_event_type_details=1"
-         style="min-width:320px;height:750px;"></div>
+         style="min-width:320px;height:800px;"></div>
     <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
     <!-- Calendly inline widget end -->
   </section>
 
   <footer>
-    © 2025 Abdul Haseeb | Behaviour-Driven Growth Systems
+    © 2025 <span>Abdul Haseeb Tariq</span> | Behaviour Driven Growth Systems
   </footer>
 </body>
 </html>
-
-
