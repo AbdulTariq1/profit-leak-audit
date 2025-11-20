@@ -72,12 +72,9 @@
       color: #888;
     }
 
-    iframe {
-      width: 100%;
-      height: 600px;
-      border: none;
-      margin-top: 40px;
+    #calendly-section {
       display: none;
+      margin-top: 40px;
     }
 
     footer {
@@ -98,7 +95,7 @@
 
   <section>
     <h2>Let's Uncover Your Leaks</h2>
-    <form id="audit-form" action="YOUR_FORMSPREE_URL" method="POST" onsubmit="showCalendly(); return false;">
+    <form id="audit-form" onsubmit="showCalendly(); return false;">
       <input type="text" name="name" placeholder="Your Name" required>
       <input type="text" name="business" placeholder="Business Name" required>
       <input type="email" name="email" placeholder="Your Email" required>
@@ -112,13 +109,18 @@
         <option value="">Where Do You Feel Stuck?</option>
         <option>Creative Fatigue</option>
         <option>Automation Gap</option>
-        <option>Tracking/Attribution</option>
+        <option>Tracking / Attribution</option>
         <option>Scaling Consistently</option>
       </select>
       <button type="submit" class="cta-button">See My Profit Leaks</button>
     </form>
 
-    <iframe id="calendly-frame" src="YOUR_CALENDLY_LINK"></iframe>
+    <!-- Calendly inline widget begin -->
+    <div id="calendly-section">
+      <div class="calendly-inline-widget" data-url="https://calendly.com/abdulhaseebtariq46/30min?hide_event_type_details=1" style="min-width:320px;height:700px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
+    <!-- Calendly inline widget end -->
   </section>
 
   <footer>
@@ -128,7 +130,8 @@
   <script>
     function showCalendly() {
       document.getElementById('audit-form').style.display = 'none';
-      document.getElementById('calendly-frame').style.display = 'block';
+      document.getElementById('calendly-section').style.display = 'block';
+      document.getElementById('calendly-section').scrollIntoView({ behavior: 'smooth' });
     }
   </script>
 </body>
