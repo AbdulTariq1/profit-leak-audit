@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -14,7 +14,7 @@
     }
     header {
       text-align: center;
-      padding: 80px 20px 40px;
+      padding: 80px 20px 20px;
       background: linear-gradient(135deg, #111, #1c1c1c, #2b2b2b);
     }
     header h1 {
@@ -42,39 +42,11 @@
       background-color: #ff232e;
     }
 
-    section {
-      max-width: 800px;
-      margin: 60px auto;
-      padding: 0 20px;
-    }
-    h2 {
-      text-align: center;
-      color: #fff;
-      margin-bottom: 20px;
-    }
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      background-color: #1a1a1a;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
-    }
-    input, select {
-      padding: 12px;
-      border-radius: 6px;
-      border: none;
-      background: #2b2b2b;
-      color: #fff;
-    }
-    input::placeholder {
-      color: #888;
-    }
-
-    #calendly-section {
-      display: none;
-      margin-top: 40px;
+    #calendly {
+      max-width: 900px;
+      margin: 50px auto;
+      border-radius: 12px;
+      overflow: hidden;
     }
 
     footer {
@@ -84,55 +56,34 @@
       font-size: 0.9rem;
       border-top: 1px solid #2a2a2a;
     }
+
+    /* Optional dark overlay to help Calendly blend with your brand */
+    .calendly-inline-widget iframe {
+      filter: invert(1) hue-rotate(180deg) brightness(0.9);
+    }
+
   </style>
 </head>
 <body>
   <header>
-    <h1>Profit Leak Audit</h1>
-    <p>In 15 minutes, I’ll show you exactly where your ad-to-sales system is quietly leaking profit — and the two simplest fixes to plug it.<br>No pitch. Just clarity.</p>
-    <button class="cta-button" onclick="document.getElementById('audit-form').scrollIntoView({ behavior: 'smooth' });">See My Profit Leaks</button>
+    <h1>30-Minute Profit Leak Audit</h1>
+    <p>In this 30-minute diagnostic, I’ll personally walk you through where your ad-to-sales system is silently leaking profit — and show you exactly how to plug it.<br>No pitch. Just clarity and action.</p>
+    <button class="cta-button" onclick="document.getElementById('calendly').scrollIntoView({ behavior: 'smooth' });">Claim Your Audit Slot</button>
   </header>
 
-  <section>
-    <h2>Let's Uncover Your Leaks</h2>
-    <form id="audit-form" onsubmit="showCalendly(); return false;">
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="text" name="business" placeholder="Business Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <select name="ad_spend" required>
-        <option value="">Monthly Ad Spend</option>
-        <option>$1k – $5k</option>
-        <option>$5k – $20k</option>
-        <option>$20k+</option>
-      </select>
-      <select name="pain_point" required>
-        <option value="">Where Do You Feel Stuck?</option>
-        <option>Creative Fatigue</option>
-        <option>Automation Gap</option>
-        <option>Tracking / Attribution</option>
-        <option>Scaling Consistently</option>
-      </select>
-      <button type="submit" class="cta-button">See My Profit Leaks</button>
-    </form>
-
+  <section id="calendly">
     <!-- Calendly inline widget begin -->
-    <div id="calendly-section">
-      <div class="calendly-inline-widget" data-url="https://calendly.com/abdulhaseebtariq46/30min?hide_event_type_details=1" style="min-width:320px;height:700px;"></div>
-      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-    </div>
+    <div class="calendly-inline-widget" 
+         data-url="https://calendly.com/abdulhaseebtariq46/30min?hide_event_type_details=1"
+         style="min-width:320px;height:750px;"></div>
+    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
     <!-- Calendly inline widget end -->
   </section>
 
   <footer>
     © 2025 Abdul Haseeb | Behaviour-Driven Growth Systems
   </footer>
-
-  <script>
-    function showCalendly() {
-      document.getElementById('audit-form').style.display = 'none';
-      document.getElementById('calendly-section').style.display = 'block';
-      document.getElementById('calendly-section').scrollIntoView({ behavior: 'smooth' });
-    }
-  </script>
 </body>
 </html>
+
+
